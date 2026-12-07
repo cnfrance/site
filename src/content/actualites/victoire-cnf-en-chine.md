@@ -11,7 +11,7 @@ image: ''
 photos: []
 videos:
   - lien: ''
-    fichier: /medias/diaporama_le_huit_v30_decembre.mov
+    fichier: /medias/victoire-cnf-chine.mp4
     titre: ''
 instagram: ''
 ---
