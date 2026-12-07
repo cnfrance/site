@@ -9,7 +9,10 @@ presentation: ''
 lien: https://www.cnfrance.fr/
 image: ''
 photos: []
-videos: []
+videos:
+  - lien: ''
+    fichier: /medias/victoire-cnf-chine.mov
+    titre: ''
 instagram: ''
 ---
 
