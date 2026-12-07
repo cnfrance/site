@@ -11,7 +11,7 @@ image: ''
 photos: []
 videos:
   - lien: ''
-    fichier: ''
+    fichier: /medias/victoire-cnf-chine.mp4
     titre: ''
 instagram: ''
 ---
