@@ -3,7 +3,7 @@ titre: Victoire CNF en Chine !
 date: 2026-11-21T08:00
 dateFin: 2026-12-22T19:00
 lieu: ''
-categorie: ''
+categorie: competition
 resume: Hengqin Rowing Regatta, novembre 2026
 presentation: ''
 lien: https://www.cnfrance.fr/
