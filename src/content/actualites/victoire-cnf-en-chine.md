@@ -9,7 +9,10 @@ presentation: ''
 lien: https://www.cnfrance.fr/
 image: ''
 photos: []
-videos: []
+videos:
+  - lien: ''
+    fichier: /medias/CNF EN CHINE.mp4
+    titre: ''
 instagram: ''
 ---
 
