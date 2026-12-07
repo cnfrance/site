@@ -11,7 +11,7 @@ image: ''
 photos: []
 videos:
   - lien: ''
-    fichier: ''
+    fichier: /medias/diaporama_le_huit_v30_decembre.mov
     titre: ''
 instagram: ''
 ---
