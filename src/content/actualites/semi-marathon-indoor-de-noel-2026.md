@@ -7,8 +7,9 @@ categorie: club
 resume: 'Le semi-marathon de Noël sur ergomètre : des équipes de tous âges se relaient pour boucler les 21,1 km.'
 presentation: ''
 lien: https://www.cnfrance.fr/
-image: /medias/IMG_8519.jpeg
-photos: []
+image: /medias/IMG_8521.jpeg
+photos:
+  - /medias/IMG_8522.jpeg
 videos:
   - lien: ''
     fichier: /medias/b0ddc537-ecac-48c5-bd27-67486498bf96.mov
