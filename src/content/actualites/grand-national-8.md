@@ -7,9 +7,15 @@ categorie: competition
 resume: Course de 6 km réservée aux huit, ouverte aux jeunes, seniors et masters.
 presentation: ''
 lien: https://cnfrance.fr/
-image: ''
-photos: []
-videos: []
+image: /medias/IMG_8518.jpeg
+photos:
+  - /medias/IMG_8517.jpeg
+  - /medias/IMG_8516.jpeg
+  - /medias/IMG_8515.jpeg
+videos:
+  - lien: ''
+    fichier: ''
+    titre: ''
 instagram: ''
 ---
 
