@@ -13,10 +13,10 @@ photos:
   - /medias/IMG_8522.jpeg
 videos:
   - lien: ''
-    fichier: /medias/paysage-video-1.mp4
+    fichier: /medias/paysage_video_1.mp4
     titre: ''
   - lien: ''
-    fichier: ''
+    fichier: /medias/paysage_video_2.mp4
     titre: ''
 instagram: ''
 ---
