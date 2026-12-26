@@ -9,6 +9,7 @@ presentation: ''
 lien: https://www.cnfrance.fr/
 image: /medias/IMG_8521.jpeg
 photos:
+  - /medias/IMG_8521.jpeg
   - /medias/IMG_8522.jpeg
 videos:
   - lien: ''
