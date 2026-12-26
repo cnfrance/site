@@ -15,9 +15,6 @@ videos:
   - lien: ''
     fichier: /medias/paysage_video_1.mp4
     titre: ''
-  - lien: ''
-    fichier: /medias/paysage_video_2.mp4
-    titre: ''
 instagram: ''
 ---
 
