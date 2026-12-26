@@ -11,7 +11,7 @@ image: /medias/IMG_8518.jpeg
 photos:
   - /medias/IMG_8516.jpeg
   - /medias/IMG_8515.jpeg
-  - /medias/IMG_8515.jpeg
+  - /medias/IMG_8517.jpeg
 videos:
   - lien: ''
     fichier: ''
