@@ -13,7 +13,7 @@ photos:
   - /medias/IMG_8522.jpeg
 videos:
   - lien: ''
-    fichier: /medias/b0ddc537-ecac-48c5-bd27-67486498bf96.mov
+    fichier: /medias/paysage-video-1.mp4
     titre: ''
   - lien: ''
     fichier: ''
