@@ -3,8 +3,9 @@
 // - Ordinateur : fondu enchaîné, comme le bandeau actuel.
 // - Écran en hauteur (téléphone) : plein écran ; chaque photo paysage glisse
 //   latéralement pour être vue en entier avant de passer à la suivante.
-// - Vidéo (option C) : muette, cadrée sur son point d'intérêt, sans défilement ;
-//   jouée une fois (15 s au plus) avant de passer à la suite.
+// - Vidéo : muette, jouée une fois (15 s au plus) avant de passer à la suite.
+//   Sur ordinateur, cadrée sur son point d'intérêt ; sur écran en hauteur,
+//   elle glisse latéralement pendant sa lecture, comme les photos.
 interface Media { src: string; position?: "gauche" | "centre" | "droite"; }
 interface Props { medias: Media[]; }
 const { medias } = Astro.props;
@@ -92,6 +93,20 @@ const diapos = medias.map((m) => ({
       afficher(courant + 1);
     }
 
+    // Fait glisser un média trop large (photo ou vidéo) sur la durée donnée.
+    // Renvoie false s'il n'y a rien à faire défiler.
+    function glisser(el: HTMLElement, slide: HTMLElement, i: number, duree: number) {
+      const distance = el.getBoundingClientRect().width - slide.clientWidth;
+      if (distance < 8) return false;
+      // Sens alterné : gauche → droite, puis droite → gauche.
+      const [de, a] = i % 2 === 0 ? [0, -distance] : [-distance, 0];
+      anim = el.animate(
+        [{ transform: `translateX(${de}px)` }, { transform: `translateX(${a}px)` }],
+        { duration: duree, easing: "ease-in-out", fill: "forwards" },
+      );
+      return true;
+    }
+
     function programmer(i: number) {
       window.clearTimeout(timer);
       if (reduit || slides.length < 2) return; // pas de défilement automatique
@@ -103,6 +118,7 @@ const diapos = medias.map((m) => ({
         v.play()
           .then(() => {
             const d = Number.isFinite(v.duration) ? Math.min(v.duration * 1000, VIDEO_MAX) : VIDEO_MAX;
+            if (defile()) glisser(v, slide, i, d);
             timer = window.setTimeout(suivant, d);
           })
           // Lecture refusée (mode économie d'énergie sur iOS…) : on reste sur
@@ -118,17 +134,12 @@ const diapos = medias.map((m) => ({
       const img = slide.querySelector("img")!;
       const lancer = () => {
         const distance = img.getBoundingClientRect().width - slide.clientWidth;
-        if (distance < 8) { // photo verticale ou carrée : rien à faire défiler
+        const duree = Math.min(DUREE_MAX, Math.max(DUREE_MIN, (distance / VITESSE) * 1000));
+        // Photo verticale ou carrée : rien à faire défiler.
+        if (!glisser(img, slide, i, duree)) {
           timer = window.setTimeout(suivant, DUREE_MIN);
           return;
         }
-        const duree = Math.min(DUREE_MAX, Math.max(DUREE_MIN, (distance / VITESSE) * 1000));
-        // Sens alterné : gauche → droite, puis droite → gauche.
-        const [de, a] = i % 2 === 0 ? [0, -distance] : [-distance, 0];
-        anim = img.animate(
-          [{ transform: `translateX(${de}px)` }, { transform: `translateX(${a}px)` }],
-          { duration: duree, easing: "ease-in-out", fill: "forwards" },
-        );
         timer = window.setTimeout(suivant, duree);
       };
       if (img.complete && img.naturalWidth) lancer();
@@ -185,9 +196,9 @@ const diapos = medias.map((m) => ({
     .hd__dots { left: 50%; right: auto; transform: translateX(-50%); bottom: auto; top: 1rem; }
     .hd__suite { display: grid; place-items: center; position: absolute; left: 50%; bottom: 0.6rem; transform: translateX(-50%); width: 44px; height: 44px; color: var(--blanc); z-index: 1; }
   }
-  /* Mode défilement (posé par le script) : la photo garde sa largeur
-     naturelle à pleine hauteur, puis glisse. */
-  .hd--defile .hd__img { right: auto; width: auto; min-width: 100%; }
+  /* Mode défilement (posé par le script) : la photo ou la vidéo garde sa
+     largeur naturelle à pleine hauteur, puis glisse. */
+  .hd--defile .hd__img, .hd--defile .hd__video { right: auto; width: auto; min-width: 100%; }
 
   @media (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1/1) {
     .hd__suite svg { animation: hd-rebond 2s ease-in-out infinite; }
