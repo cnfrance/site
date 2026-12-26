@@ -8,9 +8,14 @@ resume: 'Le semi-marathon de Noël sur ergomètre : des équipes de tous âges s
 presentation: ''
 lien: https://www.cnfrance.fr/
 image: /medias/01_groupe.jpeg
+photos:
+  - /medias/04_record.jpeg
 videos:
   - lien: ''
     fichier: /medias/b0ddc537-ecac-48c5-bd27-67486498bf96.mov
+    titre: ''
+  - lien: ''
+    fichier: ''
     titre: ''
 instagram: ''
 ---
